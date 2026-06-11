@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Галерея студентов из ССА9-125П</title>
+    <style>
+        body { 
+            background-color: #c8e6c9; 
+            font-family: 'Comic Sans MS', cursive; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            margin: 0; 
+            padding-top: 40px; 
+            color: #333; 
+            position: relative; 
+            min-height: 100vh; /* Чтобы кнопка всегда была внизу, даже если мало карточек */
+        }
+        h1 { 
+            text-align: center; 
+            color: #2e7d32; 
+            text-shadow: 2px 2px 0 #fff; 
+            margin-bottom: 30px; 
+            font-size: 2.5rem; 
+        }
+        .gallery-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+            gap: 25px; 
+            width: 90%; 
+            max-width: 1000px; 
+            margin-bottom: 80px; /* Отступ снизу, чтобы не наезжало на кнопку */
+        }
+        .student-link { text-decoration: none; color: inherit; display: block; }
+        .card { 
+            background: white; 
+            border: 3px solid #4caf50; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+            transition: all 0.3s ease; 
+            height: 320px; 
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+        }
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2); 
+            border-color: #ff9800; 
+        }
+        .photo-area { 
+            width: 100%; 
+            height: 220px; 
+            background-color: #eee; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .photo-area img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.5s ease; 
+        }
+        .card:hover .photo-area img { transform: scale(1.1); }
+        .name-area { 
+            padding: 15px; 
+            text-align: center; 
+            font-weight: bold; 
+            line-height: 1.4; 
+            flex-grow: 1; 
+        }
+        .view-btn { 
+            margin-top: auto; 
+            padding: 8px 15px; 
+            background: #4caf50; 
+            color: white; 
+            border: none; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            font-family: inherit; 
+            font-size: 0.9rem; 
+            opacity: 0; 
+            transition: opacity 0.3s; 
+            pointer-events: none; 
+        }
+        .card:hover .view-btn { opacity: 1; }
+
+        /* --- СТИЛИ ДЛЯ НОВОЙ КНОПКИ (СЛЕВА СНИЗУ) --- */
+        .home-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;       /* right вместо left, чтобы было справа */
+            background: #d32f2f; /* Красный цвет для контраста */
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 10;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .main-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1>Наши студенты 👨‍🎓</h1>
+    <div class="gallery-grid">
+        
+        <!-- КАРТОЧКА 1: Ануфриев Никита Сергеевич -->
+        <a href="student1.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Ануфриев2.jpg" alt="Ануфриев"></div>
+                <div class="name-area">Ануфриев Никита Сергеевич</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 2: Бабичев Никита Михайлович -->
+        <a href="student2.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Бабичев+Н.М." alt="Бабичев"></div>
+                <div class="name-area">Бабичев Никита Михайлович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 3: Багаев Егор Борисович -->
+        <a href="student3.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Багаев+Е.Б." alt="Багаев"></div>
+                <div class="name-area">Багаев Егор Борисович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 4: Безъязыков Дмитрий Романович -->
+        <a href="student4.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Безъязыков+Д.Р." alt="Безъязыков"></div>
+                <div class="name-area">Безъязыков Дмитрий Романович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 5: Буремечков Николай Андреевич -->
+        <a href="student5.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Коля.jpg" alt="Буремечков"></div>
+                <div class="name-area">Буремечков Николай Андреевич</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 6: Веденеев Алексей Игоревич -->
+        <a href="student6.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Лёха.jpg" alt="Веденеев"></div>
+                <div class="name-area">Веденеев Алексей Игоревич</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 7: Грачев Даниила Андреевич -->
+        <a href="student7.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Грачев+Д.А." alt="Грачев"></div>
+                <div class="name-area">Грачев Даниила Андреевич</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 8: Джабборова Райхона Равшановна -->
+        <a href="student8.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Рая.jpg" alt="Джабборова"></div>
+                <div class="name-area">Джабборова Райхона Равшановна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 9: Дремов Алексей Анатольевич -->
+        <a href="student9.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Дремов+А.А." alt="Дремов"></div>
+                <div class="name-area">Дремов Алексей Анатольевич</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 10: Забелин Михаил Владимирович -->
+        <a href="student10.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Михаил Я.jpg" alt="Забелин"></div>
+                <div class="name-area">Забелин Михаил Владимирович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 11: Иващенко Егор Олегович -->
+        <a href="student11.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Иващенко+Е.О." alt="Иващенко"></div>
+                <div class="name-area">Иващенко Егор Олегович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 12: Конопатов Степан Николаевич -->
+        <a href="student12.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Конопатов+С.Н." alt="Конопатов"></div>
+                <div class="name-area">Конопатов Степан Николаевич</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 13: Лунин Никита Сергеевич -->
+        <a href="student13.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Некита2.jpg" alt="Лунин"></div>
+                <div class="name-area">Лунин Никита Сергеевич</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 14: Медведков Михаил Станиславович -->
+        <a href="student14.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Миха.jpg" alt="Медведков"></div>
+                <div class="name-area">Медведков Михаил Станиславович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 15: Мирзоева Мадина Умаралиевна -->
+        <a href="student15.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Мирзоева+М.У." alt="Мирзоева"></div>
+                <div class="name-area">Мирзоева Мадина Умаралиевна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 16: Новиков Пётр Алексеевич -->
+        <a href="student16.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Новиков+П.А." alt="Новиков"></div>
+                <div class="name-area">Новиков Пётр Алексеевич</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 17: Сафаров Азиз Самадович -->
+        <a href="student17.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Азис.jpg" alt="Сафаров"></div>
+                <div class="name-area">Сафаров Азиз Самадович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 18: Стешин Станислав Денисович -->
+        <a href="student18.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Стас.jpg" alt="Стешин"></div>
+                <div class="name-area">Стешин Станислав Денисович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 19: Устинов Даниил Владимирович -->
+        <a href="student19.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Устинов+Д.В." alt="Устинов"></div>
+                <div class="name-area">Устинов Даниил Владимирович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 20: Федюнин Владимир Константинович -->
+        <a href="student20.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Федюнин2.jpg" alt="Федюнин"></div>
+                <div class="name-area">Федюнин Владимир Константинович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 21: Шаповалов Василий Алексеевич -->
+        <a href="student21.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Вася.jpg" alt="Шаповалов"></div>
+                <div class="name-area">Шаповалов Василий Алексеевич</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 22: Шорникова Алёна Сергеевна -->
+        <a href="student22.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Алёна2.jpg" alt="Шорникова"></div>
+                <div class="name-area">Шорникова Алёна Сергеевна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 23: Юртаев Кирилл Владимирович -->
+        <a href="student23.html" class="student-link">
+            <div class="card">
+                <div class="photo-area"><img src="Кирил.jpg" alt="Юртаев"></div>
+                <div class="name-area">Юртаев Кирилл Владимирович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 24: Янкин Георгий Данилович (ДОПИСАННАЯ) -->
+        <a href="student24.html" class="student-link">
+            <div class="card">
+                 <div class="photo-area"><img src="------" alt="Янкин"></div>
+                <div class="name-area">Янкин Георгий Данилович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+            <!-- КНОПКА ДЛЯ ВЫХОДА НА ГЛАВНУЮ СТРАНИЦУ -->
+    <a href="index.html" class="home-link">🏠 На главную</a>
+</body>
+</html>

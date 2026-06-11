@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Галерея учителей</title>
+    <style>
+        body { background-color: #c8e6c9; font-family: 'Comic Sans MS', cursive; display: flex; flex-direction: column; align-items: center; margin: 0; padding-top: 40px; color: #333; position: relative; }
+        h1 { text-align: center; color: #2e7d32; text-shadow: 2px 2px 0 #fff; margin-bottom: 30px; font-size: 2.5rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; width: 90%; max-width: 1000px; }
+        .teacher-link { text-decoration: none; color: inherit; display: block; }
+        .card { background: white; border: 3px solid #4caf50; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: all 0.3s ease; height: 320px; display: flex; flex-direction: column; position: relative; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 30px rgba(0,0,0,0.2); border-color: #ff9800; }
+        .photo-area { width: 100%; height: 220px; background-color: #eee; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .photo-area img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .card:hover .photo-area img { transform: scale(1.1); }
+        .name-area { padding: 15px; text-align: center; font-weight: bold; line-height: 1.4; flex-grow: 1; }
+        .view-btn { margin-top: auto; padding: 8px 15px; background: #4caf50; color: white; border: none; border-radius: 20px; cursor: pointer; font-family: inherit; font-size: 0.9rem; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .card:hover .view-btn { opacity: 1; }
+        .no-photo-text { color: #888; font-size: 0.8rem; }
+
+        /* Стили для кнопки-ссылки на главную */
+        .home-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2e7d32;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 10;
+            display: inline-block;
+            text-align: center;
+        }
+        .home-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1>Наши учителя 📸</h1>
+    <div class="gallery-grid">
+        
+        <!-- КАРТОЧКА 1: Слобоздина Н.И. -->
+        <a href="slobozdina.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Слобоздина+Н.И." alt="Слобоздина"></div>
+                <div class="name-area">Слобоздина Наталья Ивановна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 2: Никитина Д.В. -->
+        <a href="nikitina.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="Никитина.jpg" alt="Никитина"></div>
+                <div class="name-area">Никитина Дарья Владимировна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 3: Рейтер Е.А. -->
+        <a href="reyter.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="Рейтер.jpg" alt="Рейтер"></div>
+                <div class="name-area">Рейтер Елена Анатольевна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 4: Бормотова Е.С. -->
+        <a href="bormotova.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="---------------" alt="Бормотова"></div>
+                <div class="name-area">Бормотова Елена Сергеевна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 5: Куличёва Г.В. -->
+        <a href="kulicheva.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="Галина.jpg" alt="Куличёва"></div>
+                <div class="name-area">Куличёва Галина Васильевна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 6: Новиков Д.В. -->
+        <a href="novikov.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="Новиков.jpg" alt="Новиков"></div>
+                <div class="name-area">Новиков Денис Васильевич</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 7: Сахарова А.М. -->
+        <a href="sakharova.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="Ала.jpg" alt="Сахарова"></div>
+                <div class="name-area">Сахарова Алла Михайловна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a> 
+
+        <!-- КАРТОЧКА 8: Рамазанов Р.М. -->
+        <a href="ramazanov.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Рамазанов+Р.М." alt="Рамазанов"></div>
+                <div class="name-area">Рамазанов Рамазан Маратович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 9: Буленко М.В. -->
+        <a href="bulenko.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="Буленко.jpg" alt="Буленко"></div>
+                <div class="name-area">Буленко Мария Валерьевна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 10: Алпатова И.Д. -->
+        <a href="alpatova.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="Алпатова.jpg" alt="Алпатова"></div>
+                <div class="name-area">Алпатова Ирина Дмитриевна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 11: Сазонова В.С. -->
+        <a href="sazonova.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="https://via.placeholder.com/300x300?text=Сазонова+В.С." alt="Сазонова"></div>
+                <div class="name-area">Сазонова Вероника Сергеевна</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+        <!-- КАРТОЧКА 12: Качурин И.А. -->
+        <a href="kachurin.html" class="teacher-link">
+            <div class="card">
+                <div class="photo-area"><img src="Качурин.jpg" alt="Качурин"></div>
+                <div class="name-area">Качурин Игорь Александрович</div>
+                <button class="view-btn">Подробнее</button>
+            </div>
+        </a>
+
+    </div>
+
+    <!-- Кнопка-ссылка на главную -->
+    <a href="index.html" class="home-link">← На главную</a>
+</body>
+</html>
